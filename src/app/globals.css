@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * GitHub Code Editor Theme
+ * Everything looks like you're inside VS Code / GitHub
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 0 0% 0%;
+  --foreground: 210 42% 93%;
+  --card: 0 0% 5%;
+  --card-foreground: 210 42% 93%;
+  --primary: 130 59% 49%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 8%;
+  --secondary-foreground: 210 42% 93%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 212 9%, 55%;
+  --accent: 130 59% 49%;
+  --accent-foreground: 0 0% 0%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
+  --ring: 130 59% 49%;
+  --radius: 0.5rem;
+  /* Theme tokens */
+  --page-bg: #000000;
+  --surface-0: #0a0a0a;
+  --surface-1: #161b22;
+  --surface-2: #21262d;
+  --surface-3: #30363d;
+  --border-theme: #30363d;
+  --border-subtle: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-muted: #7a7a7a;
+  --text-faint: #484f58;
+  --card-bg: #0a0a0a;
+  --card-border: #30363d;
+  --navbar-bg: rgba(0,0,0,0.6);
+  --navbar-border: rgba(255,255,255,0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --color-chart-1: 130 59% 49%;
+  --color-chart-2: 210 42% 93%;
+  --color-chart-3: 212 9% 55%;
+  --color-chart-4: 216 17% 22%;
+  --color-chart-5: 218 20% 11%;
+  --color-sidebar-background: 0 0% 3%;
+  --color-sidebar-foreground: 210 42% 93%;
+  --color-sidebar-primary: 130 59% 49%;
+  --color-sidebar-primary-foreground: 0 0% 0%;
+  --color-sidebar-accent: 0 0% 6%;
+  --color-sidebar-accent-foreground: 210 42% 93%;
+  --color-sidebar-border: 0 0% 10%;
+  --color-sidebar-ring: 130 59% 49%;
+
+  /* Theme-aware tokens */
+  --color-page-bg: var(--page-bg);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border-theme: var(--border-theme);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+
+  /* Syntax highlighting colors */
+  --color-syntax-green: #3fb950;
+  --color-syntax-blue: #79c0ff;
+  --color-syntax-purple: #d2a8ff;
+  --color-syntax-orange: #ffa657;
+  --color-syntax-red: #f85149;
+  --color-syntax-yellow: #d29922;
+  --color-syntax-cyan: #56d4dd;
+  --color-syntax-comment: #8b949e;
+  --color-syntax-keyword: #ff7b72;
+  --color-syntax-string: #a5d6ff;
+  --color-syntax-number: #79c0ff;
+  --color-syntax-function: #d2a8ff;
+  --color-syntax-variable: #ffa657;
+  --color-syntax-type: #7ee787;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+code, pre, kbd, .font-mono {
+  font-family: var(--font-mono), "Cascadia Code", "Fira Code", monospace;
+}
+
+::selection {
+  background: hsl(130 59% 49% / 0.3);
+  color: hsl(var(--foreground));
+}
+
+/* Cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* 404 Page animations */
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
 }
